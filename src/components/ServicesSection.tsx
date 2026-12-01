@@ -1,17 +1,18 @@
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
-  Stethoscope,
-  Syringe,
+  BedDouble,
   Cross,
   FlaskConical,
   Scissors,
+  Siren,
+  Stethoscope,
+  Syringe,
 } from 'lucide-react';
-import { PAWWELL_DATA, type ServiceItem } from '../data/pawwellData';
+import { PAWWELL_CLINIC, type ServiceItem } from '../data/pawwellData';
 
 interface ServicesSectionProps {
   onSelectService: (service: ServiceItem) => void;
-  onViewAllServices: () => void;
 }
 
 function ToothIcon({ className = '' }: { className?: string }) {
@@ -45,42 +46,38 @@ function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
       return <FlaskConical className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />;
     case 'scissors':
       return <Scissors className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />;
+    case 'bed':
+      return <BedDouble className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />;
+    case 'siren':
+      return <Siren className="h-5 w-5 text-[#B9684C]" strokeWidth={1.8} aria-hidden="true" />;
   }
 }
 
-export function ServicesSection({
-  onSelectService,
-  onViewAllServices,
-}: ServicesSectionProps) {
+export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="services" className="bg-white py-16 sm:py-20">
+    <section id="servicos" className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header Row */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B9684C]">
-              {PAWWELL_DATA.services.eyebrow}
-            </p>
-            <h2 className="mt-2 font-serif-editorial text-2xl font-bold tracking-tight text-[#123F35] sm:text-3xl lg:text-[2.15rem]">
-              {PAWWELL_DATA.services.title}
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={onViewAllServices}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#17201D] whitespace-nowrap shrink-0 transition-colors hover:text-[#B9684C]"
+        {/* Cabeçalho da seção */}
+        <div className="max-w-2xl">
+          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B9684C]">
+            {PAWWELL_CLINIC.services.eyebrow}
+          </p>
+          <h2
+            className="mt-2 font-serif-editorial text-2xl font-bold tracking-tight text-[#123F35] sm:text-3xl lg:text-[2.25rem]"
+            style={{ textWrap: 'balance' }}
           >
-            <span>{PAWWELL_DATA.services.viewAllLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+            {PAWWELL_CLINIC.services.title}
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#6F7772] sm:text-base">
+            {PAWWELL_CLINIC.services.subtitle}
+          </p>
         </div>
 
-        {/* Six Service Cards */}
-        <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {PAWWELL_DATA.services.items.map((service, idx) => (
+        {/* Grade com os 8 serviços solicitados */}
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PAWWELL_CLINIC.services.items.map((service, idx) => (
             <motion.article
               key={service.id}
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
@@ -91,10 +88,9 @@ export function ServicesSection({
                 delay: prefersReduced ? 0 : idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#E7E8E3] bg-white shadow-[0_6px_22px_-12px_rgba(23,32,29,0.14)] transition-all duration-200 hover:-translate-y-1 hover:border-[#073F2D]/25 hover:shadow-[0_14px_28px_-12px_rgba(7,63,45,0.18)]"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#E7E8E3] bg-white shadow-[0_6px_22px_-12px_rgba(23,32,29,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-[#073F2D]/30 hover:shadow-[0_16px_30px_-14px_rgba(7,63,45,0.18)]"
             >
-              {/* Photo Header */}
-              <div className="relative h-36 w-full overflow-hidden bg-[#F8F7F3] sm:h-32">
+              <div className="relative h-44 w-full overflow-hidden bg-[#F8F7F3]">
                 <img
                   src={service.image}
                   alt={service.imageAlt}
@@ -103,17 +99,16 @@ export function ServicesSection({
                 />
               </div>
 
-              {/* Card Body with Overlapping Circular Icon */}
-              <div className="relative flex flex-1 flex-col justify-between px-4 pt-7 pb-4">
-                <div className="absolute -top-5 left-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#E7E8E3] bg-white text-[#123F35] shadow-sm">
+              <div className="relative flex flex-1 flex-col justify-between px-5 pt-7 pb-5">
+                <div className="absolute -top-5 left-5 flex h-10 w-10 items-center justify-center rounded-full border border-[#E7E8E3] bg-white text-[#123F35] shadow-sm">
                   <ServiceIcon icon={service.icon} />
                 </div>
 
                 <div>
-                  <h3 className="text-[15px] leading-snug font-bold text-[#17201D]">
+                  <h3 className="text-base leading-snug font-bold text-[#17201D]">
                     {service.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#6F7772]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#6F7772]">
                     {service.description}
                   </p>
                 </div>
@@ -121,11 +116,11 @@ export function ServicesSection({
                 <button
                   type="button"
                   onClick={() => onSelectService(service)}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#17201D] transition-colors hover:text-[#B9684C]"
+                  className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#073F2D] transition-colors hover:text-[#B9684C]"
                 >
-                  <span>Learn More</span>
+                  <span>Saiba mais e agende</span>
                   <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </button>

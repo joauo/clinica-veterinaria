@@ -5,41 +5,32 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import { PAWWELL_DATA, type ServiceItem } from './data/pawwellData';
-import { TopPromoBar } from './components/TopPromoBar';
+import { PAWWELL_CLINIC, type ServiceItem } from './data/pawwellData';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { BenefitsBar } from './components/BenefitsBar';
 import { ServicesSection } from './components/ServicesSection';
+import { EmergencySection } from './components/EmergencySection';
 import { WhyChooseSection } from './components/WhyChooseSection';
+import { TeamSection } from './components/TeamSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { LocationSection } from './components/LocationSection';
+import { FaqSection } from './components/FaqSection';
 import { AppointmentBanner } from './components/AppointmentBanner';
 import { PawWellFooter } from './components/PawWellFooter';
-import {
-  BookingModal,
-  InfoDrawerModal,
-  SearchModal,
-  ServiceDetailModal,
-  VideoTourModal,
-} from './components/PawWellModals';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { LegalModal, ServiceDetailModal } from './components/PawWellModals';
 
 export default function App() {
-  const [promoVisible, setPromoVisible] = useState(true);
-  const [activeNav, setActiveNav] = useState('home');
-
-  const [bookingOpen, setBookingOpen] = useState(false);
-  const [bookingService, setBookingService] = useState<string | undefined>(undefined);
+  const [activeNav, setActiveNav] = useState('inicio');
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
-  const [videoOpen, setVideoOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [infoModalMode, setInfoModalMode] = useState<
-    'team' | 'tips' | 'privacy' | 'terms' | null
-  >(null);
+  const [legalMode, setLegalMode] = useState<'privacy' | 'terms' | null>(null);
 
   useEffect(() => {
-    const trackedIds = ['home', 'services', 'about', 'contact'];
+    const trackedIds = PAWWELL_CLINIC.navLinks.map((item) => item.id);
     const handleScroll = () => {
       const marker = window.scrollY + 180;
-      let current = 'home';
+      let current = 'inicio';
       for (const id of trackedIds) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= marker) {
@@ -55,16 +46,6 @@ export default function App() {
 
   const handleNavClick = useCallback((id: string, href: string) => {
     setActiveNav(id);
-
-    if (id === 'team') {
-      setInfoModalMode('team');
-      return;
-    }
-    if (id === 'tips') {
-      setInfoModalMode('tips');
-      return;
-    }
-
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
     if (element) {
@@ -74,83 +55,66 @@ export default function App() {
     }
   }, []);
 
-  const openBooking = useCallback((serviceTitle?: string) => {
-    setBookingService(serviceTitle);
-    setBookingOpen(true);
-  }, []);
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F8F7F3] text-[#17201D]">
-        <TopPromoBar
-          visible={promoVisible}
-          onDismiss={() => setPromoVisible(false)}
-          onActionClick={() => openBooking()}
-        />
-
-        <Navbar
-          activeNav={activeNav}
-          onNavClick={handleNavClick}
-          onBookAppointment={() => openBooking()}
-          onOpenSearch={() => setSearchOpen(true)}
-        />
+        {/* 1. Header fixo */}
+        <Navbar activeNav={activeNav} onNavClick={handleNavClick} />
 
         <main>
+          {/* 2. Hero forte e emocional */}
           <HeroSection
-            onBookAppointment={() => openBooking()}
-            onWatchVideo={() => setVideoOpen(true)}
+            onViewServices={() => handleNavClick('servicos', '#servicos')}
           />
 
+          {/* 3. Barra de diferenciais com 4 itens */}
+          <BenefitsBar />
+
+          {/* 4. Seção de Serviços completa (8 cards) */}
           <ServicesSection
             onSelectService={(service) => setSelectedService(service)}
-            onViewAllServices={() => {
-              const el = document.getElementById('services');
-              el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              setSelectedService(PAWWELL_DATA.services.items[0]);
-            }}
           />
 
-          <WhyChooseSection onOurStoryClick={() => setInfoModalMode('team')} />
+          {/* 5. Seção de destaque forte para Atendimento 24 horas / Emergência */}
+          <EmergencySection />
 
+          {/* 6. Sobre a clínica / Por que nos escolher */}
+          <WhyChooseSection />
+
+          {/* 7. Nossa Equipe (3 profissionais) */}
+          <TeamSection />
+
+          {/* 8. Depoimentos de tutores */}
           <TestimonialsSection />
 
-          <AppointmentBanner onBookAppointment={() => openBooking()} />
+          {/* 9. Localização completa em Belém/PA + Google Maps iframe */}
+          <LocationSection />
+
+          {/* 10. FAQ */}
+          <FaqSection />
+
+          {/* 11. CTA final forte antes do rodapé */}
+          <AppointmentBanner />
         </main>
 
+        {/* 12. Footer completo */}
         <PawWellFooter
           onNavClick={handleNavClick}
           onSelectService={(service) => setSelectedService(service)}
-          onOpenLegal={(type) => setInfoModalMode(type)}
+          onOpenLegal={(type) => setLegalMode(type)}
         />
 
-        <BookingModal
-          open={bookingOpen}
-          initialService={bookingService}
-          onClose={() => setBookingOpen(false)}
-        />
+        {/* Botão flutuante de WhatsApp */}
+        <FloatingWhatsApp />
 
         <ServiceDetailModal
           service={selectedService}
           onClose={() => setSelectedService(null)}
-          onBookService={(title) => openBooking(title)}
         />
 
-        <VideoTourModal
-          open={videoOpen}
-          onClose={() => setVideoOpen(false)}
-          onBookAppointment={() => openBooking()}
-        />
-
-        <SearchModal
-          open={searchOpen}
-          onClose={() => setSearchOpen(false)}
-          onSelectService={(service) => setSelectedService(service)}
-        />
-
-        <InfoDrawerModal
-          mode={infoModalMode}
-          onClose={() => setInfoModalMode(null)}
-          onBookAppointment={() => openBooking()}
+        <LegalModal
+          mode={legalMode}
+          onClose={() => setLegalMode(null)}
         />
       </div>
     </MotionConfig>

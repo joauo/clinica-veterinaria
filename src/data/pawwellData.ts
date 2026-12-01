@@ -4,294 +4,421 @@ export interface ServiceItem {
   description: string;
   image: string;
   imageAlt: string;
-  icon: 'stethoscope' | 'syringe' | 'cross' | 'tooth' | 'flask' | 'scissors';
+  icon:
+    | 'stethoscope'
+    | 'syringe'
+    | 'cross'
+    | 'tooth'
+    | 'flask'
+    | 'scissors'
+    | 'bed'
+    | 'siren';
   details: string;
-  duration: string;
-  prepNote: string;
+  highlightNote: string;
+  whatsappMessage: string;
 }
 
-export interface WhyChooseItem {
-  title: string;
-  subtitle: string;
-  icon: 'paw' | 'clinic' | 'heart' | 'shield' | 'users';
+export interface TeamMember {
+  id: string;
+  name: string;
+  crmv: string;
+  specialty: string;
+  bio: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface TestimonialItem {
   id: string;
   quote: string;
   name: string;
+  petInfo: string;
   avatar: string;
   rating: number;
 }
 
-export interface PetCareTipItem {
-  id: string;
-  title: string;
-  summary: string;
-  readTime: string;
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
-export const PAWWELL_DATA = {
+const WHATSAPP_PHONE = '5591984001234';
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+}
+
+export const PAWWELL_CLINIC = {
   brand: {
     name: 'PawWell',
-    subtitle: 'VETERINARY CARE',
-    tagline: 'Caring Pets. Stronger Bonds.',
-    phoneDisplay: '+91 98765 43210',
-    phoneHref: 'tel:+919876543210',
-    email: 'hello@pawwell.in',
-    emailHref: 'mailto:hello@pawwell.in',
-    addressLine1: '123 Pet Care Lane,',
-    addressLine2: 'Zirakpur, Punjab 140603, India',
-    hoursLine1: 'Mon – Sat: 9 AM – 7 PM',
-    hoursLine2: 'Sun: 10 AM – 4 PM',
-    copyright: '© 2024 PawWell Veterinary Care. All rights reserved.',
-  },
-
-  promoBar: {
-    text: 'For modern website design contact us',
-    ctaLabel: 'Get a Free Quote',
+    subtitle: 'CLÍNICA VETERINÁRIA',
+    tagline: 'Cuidando com amor, ciência e respeito em cada fase da vida do seu pet.',
+    phoneDisplay: '(91) 98400-1234',
+    phoneHref: 'tel:+5591984001234',
+    whatsappDisplay: '(91) 98400-1234',
+    whatsappDefaultMessage:
+      'Olá! Gostaria de falar com a equipe da PawWell Clínica Veterinária para agendar um atendimento.',
+    email: 'contato@pawwellvet.com.br',
+    emailHref: 'mailto:contato@pawwellvet.com.br',
+    addressLine1: 'Av. Governador José Malcher, 1480',
+    addressLine2: 'Nazaré, Belém — PA · CEP 66060-230',
+    hoursClinic: 'Consultas e estética: Seg a Sáb, 08h às 20h',
+    hoursEmergency: 'Emergência e Internação: Aberto 24 horas',
+    coordinates: {
+      lat: -1.452184,
+      lng: -48.485732,
+    },
+    copyright: '© 2025 PawWell Clínica Veterinária. Todos os direitos reservados.',
   },
 
   navLinks: [
-    { id: 'home', label: 'Home', href: '#home' },
-    { id: 'about', label: 'About', href: '#about' },
-    { id: 'services', label: 'Services', href: '#services' },
-    { id: 'team', label: 'Our Team', href: '#about' },
-    { id: 'tips', label: 'Pet Care Tips', href: '#tips' },
-    { id: 'contact', label: 'Contact', href: '#contact' },
+    { id: 'inicio', label: 'Início', href: '#inicio' },
+    { id: 'servicos', label: 'Serviços', href: '#servicos' },
+    { id: 'sobre', label: 'Sobre', href: '#sobre' },
+    { id: 'equipe', label: 'Equipe', href: '#equipe' },
+    { id: 'depoimentos', label: 'Depoimentos', href: '#depoimentos' },
+    { id: 'localizacao', label: 'Localização', href: '#localizacao' },
+    { id: 'contato', label: 'Contato', href: '#contato' },
   ],
 
   hero: {
-    eyebrow: 'HEALTHY PETS. HAPPIER LIVES.',
-    titleLine1: 'Compassionate',
-    titleHighlight: 'Veterinary Care',
-    titleLine3: 'for Every Pet',
+    eyebrow: 'CUIDADO COMPLETO E PLANTÃO 24H EM BELÉM',
+    titleLine1: 'Cuidado Veterinário',
+    titleHighlight: 'com Amor e',
+    titleLine3: 'Excelência',
     description:
-      'Expert medical care, modern facilities and a caring team — because your pets deserve the very best.',
-    primaryCta: 'Book an Appointment',
-    secondaryCta: 'Watch Our Video',
+      'Atendimento médico humanizado, estrutura moderna e equipe apaixonada por animais — porque o seu melhor amigo merece segurança e carinho em todos os momentos.',
+    primaryCta: 'Falar no WhatsApp agora',
+    secondaryCta: 'Ver Serviços',
     image: '/src/assets/images/hero_pawwell_vet_1796134846445.jpg',
     imageAlt:
-      'Smiling PawWell veterinarian in green scrubs hugging a happy Golden Retriever dog and a calm grey tabby cat',
-    scriptCalloutLine1: 'Healthy Pets',
-    scriptCalloutLine2: 'Happier',
-    scriptCalloutLine3: 'Families',
-    benefits: [
-      { label: 'Experienced\nVeterinarians', icon: 'paw' as const },
-      { label: 'Advanced\nDiagnostics', icon: 'heart' as const },
-      { label: 'Vaccinations\n& Preventive Care', icon: 'syringe' as const },
-      { label: 'Safe & Friendly\nEnvironment', icon: 'home' as const },
-    ],
+      'Médica veterinária da PawWell Clínica Veterinária sorrindo e abraçando um cão Golden Retriever e um gato',
+    scriptCallout: 'Mais saúde,\nmais momentos\njuntos',
   },
 
+  differentials: [
+    {
+      title: 'Atendimento 24h',
+      subtitle: 'Plantão presencial contínuo para urgências e emergências.',
+      icon: 'clock' as const,
+    },
+    {
+      title: 'Equipe especializada',
+      subtitle: 'Veterinários experientes e apaixonados pelo bem-estar animal.',
+      icon: 'stethoscope' as const,
+    },
+    {
+      title: 'Diagnóstico avançado',
+      subtitle: 'Exames laboratoriais e de imagem com resultados ágeis no local.',
+      icon: 'microscope' as const,
+    },
+    {
+      title: 'Ambiente seguro',
+      subtitle: 'Alas tranquilas e separadas para cães e gatos sem estresse.',
+      icon: 'shield' as const,
+    },
+  ],
+
   services: {
-    eyebrow: 'OUR SERVICES',
-    title: 'Complete Care for Your Furry Family',
-    viewAllLabel: 'View All Services',
+    eyebrow: 'NOSSOS SERVIÇOS',
+    title: 'Estrutura Completa para Cada Necessidade do Seu Pet',
+    subtitle:
+      'Da prevenção de rotina ao suporte intensivo 24 horas, reunimos especialidades e tecnologia em um só lugar.',
     items: [
       {
-        id: 'general-checkups',
-        title: 'General Check-ups',
-        description: 'Routine wellness exams to keep your pets healthy.',
+        id: 'consultas-gerais',
+        title: 'Consultas gerais',
+        description: 'Avaliação clínica completa, check-ups preventivos e orientação nutricional.',
         image: '/src/assets/images/service_checkups_1796134847434.jpg',
-        imageAlt: 'Veterinarian examining a Golden Retriever dog during a routine wellness check-up',
+        imageAlt: 'Veterinária examinando um cão Golden Retriever em consulta de rotina',
         icon: 'stethoscope',
-        duration: '30 – 45 mins',
-        prepNote: 'Bring prior vaccination cards or any current supplements your pet takes.',
+        highlightNote: 'Atendimento com hora marcada ou encaixe rápido',
         details:
-          'Comprehensive nose-to-tail physical exams covering heart, lungs, skin, ears, eyes, weight tracking, and personalized nutrition guidance for puppies, adults, and senior pets.',
+          'Exame físico minucioso do focinho à cauda, auscultação cardíaca e pulmonar, avaliação dermatológica e orientações personalizadas para filhotes, adultos e pets idosos.',
+        whatsappMessage:
+          'Olá! Gostaria de agendar uma Consulta Geral para o meu pet na PawWell.',
       },
       {
-        id: 'vaccinations',
-        title: 'Vaccinations',
-        description: 'Essential vaccines for a longer, healthier life.',
+        id: 'vacinacao',
+        title: 'Vacinação',
+        description: 'Protocolos vacinais atualizados e seguros para cães e gatos.',
         image: '/src/assets/images/service_vaccinations_1796134846773.jpg',
-        imageAlt: 'Calm grey tabby cat receiving a gentle routine vaccination from a veterinarian',
+        imageAlt: 'Gato calmo recebendo vacinação de rotina com veterinária',
         icon: 'syringe',
-        duration: '20 – 30 mins',
-        prepNote: 'Ensure your pet is calm and has eaten lightly prior to their visit.',
+        highlightNote: 'Vacinas importadas com controle rigoroso de temperatura',
         details:
-          'Core and lifestyle immunization schedules tailored to your dog or cat’s age, indoor/outdoor habits, and regional risk profile, with automated booster reminders.',
+          'Imunização individualizada conforme idade, estilo de vida e exposição do animal, com carteira atualizada e lembretes de reforço pelo WhatsApp.',
+        whatsappMessage:
+          'Olá! Quero informações e agendamento de Vacinação para o meu pet.',
       },
       {
-        id: 'surgery-procedures',
-        title: 'Surgery & Procedures',
-        description: 'Safe and advanced surgical care for complex conditions.',
+        id: 'cirurgias',
+        title: 'Cirurgias',
+        description: 'Centro cirúrgico equipado com anestesia inalatória e monitoração contínua.',
         image: '/src/assets/images/service_surgery_1796134847922.jpg',
-        imageAlt: 'Two veterinary surgeons performing a sterile procedure in a modern surgical suite',
+        imageAlt: 'Equipe cirúrgica veterinária em procedimento monitorado',
         icon: 'cross',
-        duration: 'Scheduled half-day',
-        prepNote: 'Pre-anesthetic blood work and fasting guidance are shared 48 hours prior.',
+        highlightNote: 'Pré-operatório completo e pós-cirúrgico assistido',
         details:
-          'Sterile soft-tissue, orthopedic, and minimally invasive procedures supported by continuous multiparameter anesthesia monitoring and dedicated post-op recovery care.',
+          'Procedimentos eletivos e de alta complexidade realizados em ambiente estéril, com anestesista dedicado e acompanhamento atento na recuperação.',
+        whatsappMessage:
+          'Olá! Gostaria de conversar sobre avaliação para Cirurgia veterinária.',
       },
       {
-        id: 'dental-care',
-        title: 'Dental Care',
-        description: 'Keep their smiles healthy and bright.',
+        id: 'odontologia',
+        title: 'Odontologia veterinária',
+        description: 'Limpeza periodontal, profilaxia e tratamento de saúde bucal.',
         image: '/src/assets/images/service_dental_1796134847917.jpg',
-        imageAlt: 'Golden Retriever receiving a gentle dental examination',
+        imageAlt: 'Cão Golden Retriever em avaliação odontológica veterinária',
         icon: 'tooth',
-        duration: '45 – 90 mins',
-        prepNote: 'Includes pre-dental oral assessment and gentle ultrasonic scaling options.',
+        highlightNote: 'Previne dor, mau hálito e doenças sistêmicas',
         details:
-          'Preventive oral cleanings, digital dental X-rays, periodontal therapy, and safe extractions designed to eliminate pain and protect long-term heart and kidney health.',
+          'Remoção de tártaro com ultrassom odontológico, polimento dental e avaliação de gengivas para garantir conforto na alimentação e mais qualidade de vida.',
+        whatsappMessage:
+          'Olá! Gostaria de agendar uma avaliação de Odontologia Veterinária.',
       },
       {
-        id: 'diagnostics-lab',
-        title: 'Diagnostics & Lab Tests',
-        description: 'Accurate testing for faster treatment.',
+        id: 'exames-laboratorio',
+        title: 'Exames e laboratório',
+        description: 'Hemograma, bioquímico, ultrassom e raio-X digital no mesmo local.',
         image: '/src/assets/images/service_diagnostics_1796134848587.jpg',
-        imageAlt: 'Veterinarian examining a brown dog beside a lab microscope and cytology screen',
+        imageAlt: 'Veterinária analisando exames de um cão em laboratório interno',
         icon: 'flask',
-        duration: 'Same-day results',
-        prepNote: 'In-house hematology, biochemistry, digital X-ray, and ultrasound available.',
+        highlightNote: 'Agilidade no diagnóstico para iniciar o tratamento sem espera',
         details:
-          'Rapid in-house blood panels, cytology, urinalysis, digital radiography, and abdominal ultrasound so our doctors can diagnose accurately without stressful delays.',
+          'Laboratório clínico próprio e exames de imagem de alta definição integrados diretamente ao prontuário do médico veterinário responsável.',
+        whatsappMessage:
+          'Olá! Preciso agendar Exames e Laboratório para o meu pet.',
       },
       {
-        id: 'grooming-hygiene',
-        title: 'Grooming & Hygiene',
-        description: 'Professional grooming for a clean and happy pet.',
+        id: 'banho-tosa',
+        title: 'Banho e tosa',
+        description: 'Estética animal gentil com produtos hipoalergênicos e supervisão vet.',
         image: '/src/assets/images/service_grooming_1796134848962.jpg',
-        imageAlt: 'Happy fluffy puppy receiving gentle grooming and coat care',
+        imageAlt: 'Cãozinho peludo recebendo cuidados de banho e tosa',
         icon: 'scissors',
-        duration: '60 – 90 mins',
-        prepNote: 'Hypoallergenic, vet-approved shampoos used for sensitive skin.',
+        highlightNote: 'Banho relaxante, corte de unhas e limpeza de ouvidos',
         details:
-          'Stress-free bathing, breed-appropriate styling, ear cleaning, nail trimming, and medicated coat treatments overseen by our veterinary care team.',
+          'Ambiente climatizado e livre de gaiolas apertadas, com profissionais pacientes e cosméticos suaves respeitando peles sensíveis.',
+        whatsappMessage:
+          'Olá! Gostaria de agendar um horário de Banho e Tosa na PawWell.',
+      },
+      {
+        id: 'internacao',
+        title: 'Internação',
+        description: 'Monitoramento clínico 24 horas com conforto térmico e boletins aos tutores.',
+        image: '/src/assets/images/service_hospitalization_1796135562181.jpg',
+        imageAlt: 'Cão descansando confortavelmente em internação monitorada 24h',
+        icon: 'bed',
+        highlightNote: 'Alas separadas para cães, gatos e doenças infecciosas',
+        details:
+          'Acompanhamento contínuo por médicos veterinários e enfermagem, controle rigoroso de dor, fluidoterapia de precisão e visitas programadas.',
+        whatsappMessage:
+          'Olá! Gostaria de informações sobre a estrutura de Internação 24h.',
+      },
+      {
+        id: 'emergencia-24h',
+        title: 'Atendimento de emergência 24 horas',
+        description: 'Pronto-atendimento imediato para traumas, intoxicações e crises agudas.',
+        image: '/src/assets/images/service_emergency_24h_1796135561584.jpg',
+        imageAlt: 'Veterinária atendendo um cão em sala de emergência 24 horas',
+        icon: 'siren',
+        highlightNote: 'Sem necessidade de agendamento prévio em urgências',
+        details:
+          'Triagem rápida logo na chegada, estabilização imediata, oxigenoterapia, exames de urgência e suporte cirúrgico de plantão dia e noite.',
+        whatsappMessage:
+          'URGENTE: Preciso de atendimento de emergência 24h na PawWell agora.',
       },
     ] as ServiceItem[],
   },
 
-  whyChoose: {
-    eyebrow: 'WHY CHOOSE PAWWELL',
-    titleLine1: 'More Than Just',
-    titleLine2: 'a Veterinary Clinic',
+  emergencyBanner: {
+    badge: 'PLANTÃO PRESENCIAL 24 HORAS',
+    headline: 'Seu pet precisa de atendimento urgente agora?',
     description:
-      'At PawWell, we combine medical expertise, advanced facilities and a compassionate approach to give your pets the best care possible. Your pet’s health, happiness and well-being are always our priority.',
-    ctaLabel: 'Our Story',
+      'Em situações como ingestão de substâncias tóxicas, falta de ar, febre alta, convulsões ou acidentes, cada minuto importa. Nossa equipe de emergência está de portas abertas 24 horas por dia, inclusive feriados, em Belém.',
+    bullets: [
+      'Triagem imediata na recepção sem burocracia',
+      'Oxigenoterapia, exames rápidos e centro cirúrgico de prontidão',
+      'Avise pelo WhatsApp que você está a caminho para prepararmos a sala',
+    ],
+    ctaLabel: 'Chamar Plantão 24h no WhatsApp',
+    secondaryPhoneLabel: 'Ligar agora: (91) 98400-1234',
+    image: '/src/assets/images/service_emergency_24h_1796135561584.jpg',
+    imageAlt: 'Atendimento de emergência veterinária 24 horas na PawWell',
+    whatsappMessage:
+      'EMERGÊNCIA 24H: Estou com um pet precisando de atendimento imediato. Como devo proceder?',
+  },
+
+  about: {
+    eyebrow: 'SOBRE A PAWWELL',
+    titleLine1: 'Mais do que uma',
+    titleLine2: 'Clínica Veterinária',
+    description:
+      'Na PawWell Clínica Veterinária, unimos medicina baseada em evidências, equipamentos modernos e um atendimento profundamente humano. Cada cão e gato é tratado pelo nome, com paciência, zero pressa e respeito absoluto ao vínculo que existe entre vocês.',
+    ctaLabel: 'Conversar com a equipe no WhatsApp',
     image: '/src/assets/images/clinic_reception_dog_1796134849814.jpg',
     imageAlt:
-      'Warm modern PawWell veterinary clinic reception area with curved desk, indoor plants, and a calm Golden Retriever lying on the floor',
-    scriptQuoteLine1: 'More',
-    scriptQuoteLine2: 'Wagging',
-    scriptQuoteLine3: 'Tails',
-    scriptQuoteLine4: 'Brighter',
-    scriptQuoteLine5: 'Days',
-    highlights: [
+      'Recepção moderna e acolhedora da clínica veterinária com iluminação natural e um Golden Retriever tranquilo',
+    scriptOverlay: 'Mais carinho,\nmais saúde,\ntodos os dias',
+    pillars: [
       {
-        title: 'Compassionate & Experienced Team',
-        subtitle: 'Pet lovers who truly care',
-        icon: 'paw' as const,
-      },
-      {
-        title: 'Modern Facilities',
-        subtitle: 'Equipped with advanced technology',
-        icon: 'clinic' as const,
-      },
-      {
-        title: 'Personalized Care',
-        subtitle: 'Tailored treatment plans for every pet',
+        title: 'Atendimento acolhedor e sem pressa',
+        subtitle: 'Manejo gentil para reduzir o medo e o estresse na consulta.',
         icon: 'heart' as const,
       },
       {
-        title: 'Preventive Focus',
-        subtitle: 'Keeping pets healthy for a brighter tomorrow',
+        title: 'Estrutura completa em Belém',
+        subtitle: 'Consultórios, laboratório, imagem, cirurgia e internação integrados.',
+        icon: 'building' as const,
+      },
+      {
+        title: 'Comunicação clara com o tutor',
+        subtitle: 'Explicamos cada diagnóstico, exame e orçamento com transparência.',
         icon: 'shield' as const,
       },
       {
-        title: 'Trusted by Pet Parents',
-        subtitle: 'A community that counts on us',
+        title: 'Foco em medicina preventiva',
+        subtitle: 'Check-ups periódicos que garantem longevidade e bem-estar.',
+        icon: 'paw' as const,
+      },
+      {
+        title: 'Confiança construída na prática',
+        subtitle: 'Centenas de famílias paraenses acompanhadas em todas as fases.',
         icon: 'users' as const,
       },
-    ] as WhyChooseItem[],
+    ],
+  },
+
+  team: {
+    eyebrow: 'NOSSA EQUIPE',
+    title: 'Veterinários Dedicados que Cuidam Como se Fossem Seus',
+    subtitle:
+      'Profissionais em constante atualização, unidos pelo respeito à vida animal e pela escuta atenta aos tutores.',
+    members: [
+      {
+        id: 'camila',
+        name: 'Dra. Camila Vasconcelos',
+        crmv: 'CRMV-PA 00001 (fictício)',
+        specialty: 'Clínica Geral e Medicina Preventiva',
+        bio: 'Mais de 10 anos dedicados ao acompanhamento clínico de cães e gatos, check-ups geriátricos e planos preventivos individualizados.',
+        image: '/src/assets/images/vet_camila_1796135562680.jpg',
+        imageAlt: 'Foto da Dra. Camila Vasconcelos sorrindo com jaleco verde escuro na clínica',
+      },
+      {
+        id: 'rafael',
+        name: 'Dr. Rafael Monteiro',
+        crmv: 'CRMV-PA 00002 (fictício)',
+        specialty: 'Cirurgia Geral e Emergência 24h',
+        bio: 'Responsável pelo centro cirúrgico e protocolos de estabilização intensiva, unindo precisão técnica e recuperação humanizada.',
+        image: '/src/assets/images/vet_rafael_1796135563063.jpg',
+        imageAlt: 'Foto do Dr. Rafael Monteiro sorrindo com estetoscópio na clínica veterinária',
+      },
+      {
+        id: 'beatriz',
+        name: 'Dra. Beatriz Almeida',
+        crmv: 'CRMV-PA 00003 (fictício)',
+        specialty: 'Medicina Felina e Diagnóstico por Imagem',
+        bio: 'Especialista em atendimento amigável para gatos (Cat Friendly) e ultrassonografia abdominal de alta precisão.',
+        image: '/src/assets/images/vet_mariana_1796135563863.jpg',
+        imageAlt: 'Foto da Dra. Beatriz Almeida segurando com carinho um gato listrado',
+      },
+    ] as TeamMember[],
   },
 
   testimonials: {
-    eyebrow: 'WHAT PET PARENTS SAY',
-    titleLines: ['Real Pets.', 'Real Happy', 'Families.'],
+    eyebrow: 'O QUE DIZEM OS TUTORES',
+    titleLines: ['Pets Reais.', 'Famílias', 'Tranquilas.'],
     items: [
       {
-        id: 'sneha',
+        id: 'fernanda',
         quote:
-          '“The team at PawWell is amazing! They took such good care of my Golden during his surgery. Highly professional and so kind!”',
-        name: 'Sneha Kapoor',
+          '“Cheguei desesperada de madrugada com meu Golden e fui atendida na mesma hora. A equipe salvou meu cachorro e me manteve informada o tempo todo pelo WhatsApp.”',
+        name: 'Fernanda Costa',
+        petInfo: 'Tutora do Thor (Golden Retriever)',
         avatar: '/src/assets/images/avatar_sneha_kapoor_1796134850120.jpg',
         rating: 5,
       },
       {
-        id: 'rohit',
+        id: 'marcelo',
         quote:
-          '“Very caring and knowledgeable vets. My cat feels comfortable every time we visit. Highly recommended!”',
-        name: 'Rohit Sharma',
+          '“Minha gata sempre ficava muito assustada em outras clínicas, mas na PawWell a sala separada e o cuidado da Dra. Beatriz fizeram toda a diferença.”',
+        name: 'Marcelo Tavares',
+        petInfo: 'Tutor da Lua (SRD)',
         avatar: '/src/assets/images/avatar_rohit_sharma_1796134850843.jpg',
         rating: 5,
       },
       {
-        id: 'neha',
+        id: 'juliana',
         quote:
-          '“Clean clinic, friendly staff and excellent care. My puppy actually gets excited to go here!”',
-        name: 'Neha Verma',
+          '“Clínica impecável, limpa e muito transparente nos valores. Fazemos todas as vacinas, exames e o banho e tosa lá com total confiança.”',
+        name: 'Juliana Ribeiro',
+        petInfo: 'Tutora do Pipoca (Shih-tzu)',
         avatar: '/src/assets/images/avatar_neha_verma_1796134850379.jpg',
         rating: 5,
       },
     ] as TestimonialItem[],
   },
 
-  ctaBanner: {
-    eyebrow: 'A HEALTHIER TOMORROW FOR YOUR PET',
-    title: 'Book Your Appointment Today',
-    description:
-      'Give your furry friend the care they deserve. Easy booking, flexible timings and a friendly team always ready to help.',
-    buttonLabel: 'Book Appointment',
-    image: '/src/assets/images/cta_happy_corgi_1796134850116.jpg',
-    imageAlt: 'Happy smiling Corgi lying on a sunlit green lawn',
-    scriptLine1: 'Happy',
-    scriptLine2: 'Pets',
-    scriptLine3: 'Brighter',
-    scriptLine4: 'Days',
+  location: {
+    eyebrow: 'ONDE ESTAMOS',
+    title: 'Fácil Acesso no Coração de Belém/PA',
+    subtitle:
+      'Estacionamento na porta para embarque e desembarque confortável do seu pet, inclusive durante o plantão noturno.',
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=-1.452184,-48.485732',
+    openMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=-1.452184,-48.485732',
+    embedUrl:
+      'https://maps.google.com/maps?q=Av.+Gov.+Jose+Malcher+1480+Nazare+Belem+PA&hl=pt-BR&z=15&output=embed',
   },
 
-  petCareTips: [
-    {
-      id: 'tip-hydration',
-      title: 'Seasonal Hydration & Coat Care Checklist',
-      summary:
-        'Simple daily routines to keep dogs and cats hydrated, cool, and free from seasonal skin irritation.',
-      readTime: '3 min read',
-    },
-    {
-      id: 'tip-dental',
-      title: '5 Signs Your Pet Needs a Dental Check-up',
-      summary:
-        'Early indicators of tartar buildup or gum sensitivity and how gentle preventive cleanings help.',
-      readTime: '4 min read',
-    },
-    {
-      id: 'tip-vaccine',
-      title: 'Puppy & Kitten First-Year Vaccine Guide',
-      summary:
-        'A clear timeline from 6 weeks to 16 weeks so your newest family member builds strong immunity safely.',
-      readTime: '5 min read',
-    },
-  ] as PetCareTipItem[],
+  faq: {
+    eyebrow: 'PERGUNTAS FREQUENTES',
+    title: 'Dúvidas Comuns Antes da Visita',
+    subtitle: 'Respostas diretas para você chegar à clínica com total tranquilidade.',
+    items: [
+      {
+        question: 'Preciso agendar horário para atendimento de emergência 24 horas?',
+        answer:
+          'Não. Em casos de urgência ou emergência, o atendimento é imediato por ordem de gravidade. Se puder, envie uma mensagem rápida no WhatsApp avisando que está a caminho para nossa equipe já deixar a triagem preparada.',
+      },
+      {
+        question: 'Vocês possuem área separada para atendimento de gatos?',
+        answer:
+          'Sim. Contamos com recepção e consultório adaptados para felinos, com manejo gentil, menor ruído e difusores calmantes para tornar a visita muito mais tranquila.',
+      },
+      {
+        question: 'Como faço para agendar consulta de rotina, vacinação ou banho e tosa?',
+        answer:
+          'Todo o agendamento é feito de forma rápida pelo nosso WhatsApp. Você escolhe o melhor dia e horário disponível, sem formulários longos nem espera ao telefone.',
+      },
+      {
+        question: 'Os exames laboratoriais ficam prontos no mesmo dia?',
+        answer:
+          'A maioria dos exames de rotina (como hemograma e bioquímicos) e ultrassonografias são realizados no laboratório interno com liberação rápida no mesmo dia.',
+      },
+      {
+        question: 'Como funciona a comunicação se o meu pet precisar ficar internado?',
+        answer:
+          'Enviamos boletins diários diretamente no seu WhatsApp com fotos, evolução clínica e informações passadas pelo veterinário responsável, além de horários combinados para visita.',
+      },
+      {
+        question: 'Quais formas de pagamento são aceitas na clínica?',
+        answer:
+          'Aceitamos Pix, cartões de débito e crédito com opção de parcelamento em procedimentos cirúrgicos e internações, sempre com orçamento apresentado de forma clara antes da realização.',
+      },
+    ] as FaqItem[],
+  },
 
-  teamMembers: [
-    {
-      name: 'Dr. Ananya Mehta, BVSc & AH',
-      role: 'Chief Veterinary Physician & Preventive Care',
-      experience: '11+ years clinical experience',
-    },
-    {
-      name: 'Dr. Kabir Gill, MVSc Surgery',
-      role: 'Lead Soft-Tissue & Orthopedic Surgeon',
-      experience: '9+ years surgical care',
-    },
-    {
-      name: 'Dr. Priya Nair, BVSc',
-      role: 'Feline Medicine & Diagnostic Imaging',
-      experience: '7+ years feline & lab diagnostics',
-    },
-  ],
+  ctaBanner: {
+    eyebrow: 'CUIDE DE QUEM TE DÁ TANTO CARINHO',
+    title: 'Agende a Consulta do Seu Pet Pelo WhatsApp',
+    description:
+      'Tire dúvidas, consulte horários disponíveis ou chame o plantão 24h em poucos segundos com nossa equipe em Belém.',
+    buttonLabel: 'Agendar no WhatsApp',
+    image: '/src/assets/images/cta_happy_corgi_1796134850116.jpg',
+    imageAlt: 'Cão Corgi sorrindo feliz deitado no gramado ensolarado',
+    scriptCallout: 'Pets felizes,\nlaços mais\nfortes',
+  },
 };

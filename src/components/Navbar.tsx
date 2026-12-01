@@ -1,21 +1,14 @@
 import { useState, useEffect } from 'react';
-import { ArrowRight, Menu, Phone, Search, X } from 'lucide-react';
-import { PAWWELL_DATA } from '../data/pawwellData';
+import { Menu, MessageCircle, X } from 'lucide-react';
+import { PAWWELL_CLINIC, buildWhatsAppUrl } from '../data/pawwellData';
 import { PawWellLogo } from './PawWellLogo';
 
 interface NavbarProps {
   activeNav: string;
   onNavClick: (id: string, href: string) => void;
-  onBookAppointment: () => void;
-  onOpenSearch: () => void;
 }
 
-export function Navbar({
-  activeNav,
-  onNavClick,
-  onBookAppointment,
-  onOpenSearch,
-}: NavbarProps) {
+export function Navbar({ activeNav, onNavClick }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -26,24 +19,26 @@ export function Navbar({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const whatsappHref = buildWhatsAppUrl(PAWWELL_CLINIC.brand.whatsappDefaultMessage);
+
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E8E3] bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Left: Brand */}
+        {/* Esquerda: Marca */}
         <a
-          href="#home"
+          href="#inicio"
           onClick={(e) => {
             e.preventDefault();
-            onNavClick('home', '#home');
+            onNavClick('inicio', '#inicio');
           }}
           className="shrink-0"
         >
           <PawWellLogo />
         </a>
 
-        {/* Center: Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex xl:gap-7">
-          {PAWWELL_DATA.navLinks.map((link) => {
+        {/* Centro: Menu em uma linha */}
+        <nav aria-label="Navegação principal" className="hidden items-center gap-5 lg:flex xl:gap-6">
+          {PAWWELL_CLINIC.navLinks.map((link) => {
             const isActive = activeNav === link.id;
             return (
               <a
@@ -68,51 +63,35 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Right: Search, Phone & Primary CTA */}
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            aria-label="Search services and pet care tips"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#17201D] transition-colors hover:bg-[#F8F7F3] hover:text-[#073F2D]"
-          >
-            <Search className="h-[18px] w-[18px]" strokeWidth={1.8} />
-          </button>
-
+        {/* Direita: Botão destacado WhatsApp + Hambúrguer */}
+        <div className="flex items-center gap-3 shrink-0">
           <a
-            href={PAWWELL_DATA.brand.phoneHref}
-            className="hidden items-center gap-1.5 text-[14px] font-semibold text-[#17201D] whitespace-nowrap shrink-0 transition-colors hover:text-[#073F2D] xl:inline-flex"
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-2 rounded-full bg-[#073F2D] px-5 py-2.5 text-[13px] font-semibold text-white whitespace-nowrap shrink-0 shadow-xs transition-all hover:bg-[#123F35] sm:inline-flex"
           >
-            <Phone className="h-4 w-4 text-[#073F2D]" strokeWidth={2} aria-hidden="true" />
-            <span>{PAWWELL_DATA.brand.phoneDisplay}</span>
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <span>Agendar no WhatsApp</span>
           </a>
 
           <button
             type="button"
-            onClick={onBookAppointment}
-            className="hidden items-center gap-2 rounded-full bg-[#073F2D] px-5 py-2.5 text-[13px] font-semibold text-white whitespace-nowrap shrink-0 transition-all hover:bg-[#123F35] sm:inline-flex"
-          >
-            <span>Book Appointment</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E7E8E3] text-[#17201D] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E7E8E3] text-[#17201D] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Menu Mobile */}
       {mobileOpen && (
         <div className="border-t border-[#E7E8E3] bg-white px-5 py-5 lg:hidden">
-          <nav className="flex flex-col space-y-2">
-            {PAWWELL_DATA.navLinks.map((link) => {
+          <nav className="flex flex-col space-y-1.5">
+            {PAWWELL_CLINIC.navLinks.map((link) => {
               const isActive = activeNav === link.id;
               return (
                 <a
@@ -135,25 +114,16 @@ export function Navbar({
             })}
           </nav>
 
-          <div className="mt-4 flex flex-col gap-3 border-t border-[#E7E8E3] pt-4">
+          <div className="mt-4 border-t border-[#E7E8E3] pt-4">
             <a
-              href={PAWWELL_DATA.brand.phoneHref}
-              className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-semibold text-[#17201D]"
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#073F2D] px-5 py-3 text-sm font-semibold text-white"
             >
-              <Phone className="h-4 w-4 text-[#073F2D]" aria-hidden="true" />
-              <span>{PAWWELL_DATA.brand.phoneDisplay}</span>
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Agendar no WhatsApp</span>
             </a>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onBookAppointment();
-              }}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#073F2D] px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              <span>Book Appointment</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
           </div>
         </div>
       )}
