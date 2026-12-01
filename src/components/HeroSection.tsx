@@ -11,87 +11,81 @@ export function HeroSection({ onViewServices }: HeroSectionProps) {
   const whatsappHref = buildWhatsAppUrl(PAWWELL_CLINIC.brand.whatsappDefaultMessage);
 
   return (
-    <section id="inicio" className="relative overflow-hidden bg-[#F8F7F3]">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch lg:grid-cols-12">
-        {/* Coluna Esquerda: Mensagem Emocional e CTAs */}
+    <section
+      id="inicio"
+      className="relative flex min-h-[540px] items-center overflow-hidden bg-[#17201D] sm:min-h-[600px] lg:min-h-[640px]"
+    >
+      {/* Imagem de fundo em tela cheia */}
+      <motion.div
+        initial={prefersReduced ? { opacity: 1 } : { opacity: 0.92, scale: 1.03 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0"
+      >
+        <img
+          src={PAWWELL_CLINIC.hero.image}
+          alt={PAWWELL_CLINIC.hero.imageAlt}
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover object-[68%_22%] sm:object-[64%_22%]"
+        />
+
+        {/* Overlay escura sutil e neutra: deixa a foto visível mantendo contraste no texto */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-black/25"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent"
+        />
+      </motion.div>
+
+      {/* Conteúdo principal sobre a imagem */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <motion.div
-          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-20 flex flex-col justify-center px-4 py-12 sm:px-6 lg:col-span-6 lg:py-20 lg:pr-6 lg:pl-8"
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-2xl"
         >
-          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B9684C] sm:text-xs">
+          <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#E9AE28] sm:text-xs">
             {PAWWELL_CLINIC.hero.eyebrow}
           </p>
 
           <h1
-            className="mt-3 text-[2.35rem] leading-[1.06] font-extrabold tracking-tight text-[#123F35] sm:text-5xl lg:text-[3.4rem]"
+            className="mt-3.5 text-[2.35rem] leading-[1.06] font-extrabold tracking-tight text-white drop-shadow-xs sm:text-5xl lg:text-[3.65rem]"
             style={{ textWrap: 'balance' }}
           >
             <span className="block">{PAWWELL_CLINIC.hero.titleLine1}</span>
-            <span className="block text-[#B9684C]">
+            <span className="block text-[#F4C7A9]">
               {PAWWELL_CLINIC.hero.titleHighlight}
             </span>
             <span className="block">{PAWWELL_CLINIC.hero.titleLine3}</span>
           </h1>
 
-          <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-[#5C6661] sm:text-[17px]">
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#F8F7F3]/90 sm:text-lg">
             {PAWWELL_CLINIC.hero.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#073F2D] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#123F35] sm:text-[15px]"
+              className="inline-flex min-h-[50px] items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#073F2D] whitespace-nowrap shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F8F7F3] sm:text-[15px]"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{PAWWELL_CLINIC.hero.primaryCta}</span>
             </a>
 
             <button
               type="button"
               onClick={onViewServices}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#D4D8D1] bg-white px-6 py-3 text-sm font-semibold text-[#17201D] whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-[#073F2D]/40 hover:text-[#073F2D] sm:text-[15px]"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-white/55 bg-black/30 px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-black/45 sm:text-[15px]"
             >
               <span>{PAWWELL_CLINIC.hero.secondaryCta}</span>
-              <ArrowDownRight className="h-4 w-4 text-[#B9684C]" aria-hidden="true" />
+              <ArrowDownRight className="h-4 w-4 text-[#E9AE28]" aria-hidden="true" />
             </button>
-          </div>
-        </motion.div>
-
-        {/* Coluna Direita: Fotografia com degradê */}
-        <motion.div
-          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 1.02 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative min-h-[340px] sm:min-h-[430px] lg:col-span-6 lg:min-h-[540px]"
-        >
-          <img
-            src={PAWWELL_CLINIC.hero.image}
-            alt={PAWWELL_CLINIC.hero.imageAlt}
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-center lg:absolute lg:inset-0"
-          />
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 hidden w-28 bg-gradient-to-r from-[#F8F7F3] via-[#F8F7F3]/75 to-transparent lg:block"
-          />
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#F8F7F3] to-transparent lg:hidden"
-          />
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-10 right-5 hidden rounded-xl bg-white/85 px-4 py-2.5 text-center shadow-sm backdrop-blur-xs xl:block"
-          >
-            <p className="font-script-hand whitespace-pre-line text-[22px] leading-[1.05] font-semibold text-[#17201D] -rotate-3">
-              {PAWWELL_CLINIC.hero.scriptCallout} ♡
-            </p>
           </div>
         </motion.div>
       </div>
