@@ -24,7 +24,7 @@
     font-family: var(--font-sans);
     font-size: 16px;
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 76px;
   }
 
   body {
@@ -38,6 +38,14 @@
   h2,
   h3 {
     font-family: var(--font-heading);
+  }
+
+  img,
+  img:hover,
+  img:active,
+  img:focus {
+    transform: none !important;
+    transition: none !important;
   }
 
   :focus-visible {
@@ -54,6 +62,103 @@
   font-family: var(--font-sans);
 }
 
+/* Elevação suave de cards apenas em dispositivos com hover fino (desktop) */
+.card-hover-lift {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+}
+
+.service-icon-hover {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-whatsapp-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -16px rgba(7, 63, 45, 0.16);
+    border-color: rgba(7, 63, 45, 0.28);
+  }
+
+  .group:hover .service-icon-hover {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+
+  .btn-whatsapp-hover:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Pulso suave do botão flutuante de WhatsApp a cada 6 segundos (apenas transform e opacity) */
+@keyframes whatsapp-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  22% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsapp-pulse-ring 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Ponto "ao vivo" do plantão 24h (apenas transform e opacity) */
+@keyframes live-dot-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.animate-live-dot {
+  animation: live-dot-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Brilho sutil periódico no botão de plantão 24h (apenas transform e opacity) */
+@keyframes emergency-sheen {
+  0%,
+  72% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.35;
+  }
+  92% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-emergency-sheen {
+  animation: emergency-sheen 5.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -66,5 +171,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .animate-whatsapp-pulse,
+  .animate-live-dot,
+  .animate-emergency-sheen {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

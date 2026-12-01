@@ -50,37 +50,42 @@ function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
-    <section id="servicos" className="bg-white py-12 sm:py-14 lg:py-16">
+    <section id="servicos" className="bg-white py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#B9684C]">
-            {CLINIC_DATA.services.eyebrow}
-          </p>
-          <h2
-            className="mt-2 font-serif-editorial text-2xl font-bold tracking-tight text-[#123F35] sm:text-3xl lg:text-[2.2rem]"
-            style={{ textWrap: 'balance' }}
-          >
-            {CLINIC_DATA.services.title}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#3D4742]">
-            {CLINIC_DATA.services.subtitle}
-          </p>
+          <Reveal delayMs={0}>
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#B9684C]">
+              {CLINIC_DATA.services.eyebrow}
+            </p>
+          </Reveal>
+          <Reveal delayMs={80}>
+            <h2
+              className="mt-2 font-serif-editorial text-2xl font-bold tracking-tight text-[#123F35] sm:text-3xl lg:text-[2.2rem]"
+              style={{ textWrap: 'balance' }}
+            >
+              {CLINIC_DATA.services.title}
+            </h2>
+          </Reveal>
+          <Reveal delayMs={160}>
+            <p className="mt-3 text-base leading-relaxed text-[#3D4742]">
+              {CLINIC_DATA.services.subtitle}
+            </p>
+          </Reveal>
         </div>
 
-        {/* Grade equilibrada: 6 cards (3 colunas × 2 linhas no desktop, 2 no tablet, 1 no mobile) */}
-        <div className="mt-9 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Grade equilibrada: card entra em sequência; foto fica totalmente parada; ícone e card animam no hover desktop */}
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CLINIC_DATA.services.items.map((service, idx) => (
-            <Reveal key={service.id} delayMs={idx * 45} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E7E8E3] bg-white shadow-[0_6px_22px_-12px_rgba(23,32,29,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-[#073F2D]/30 hover:shadow-[0_16px_30px_-14px_rgba(7,63,45,0.18)]">
+            <Reveal key={service.id} delayMs={idx * 80} className="h-full">
+              <article className="card-hover-lift group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E7E8E3] bg-white shadow-[0_6px_22px_-12px_rgba(23,32,29,0.1)]">
                 <ClinicImage
                   src={service.image}
-                  alt={service.imageAlt}
-                  className="aspect-[16/10] w-full"
-                  imgClassName="transition-transform duration-300 group-hover:scale-105"
+                  alt={service.imageAlt ?? service.title}
+                  className="aspect-[4/3] w-full"
                 />
 
                 <div className="relative flex flex-1 flex-col justify-between px-6 pt-8 pb-6">
-                  <div className="absolute -top-5 left-6 flex h-11 w-11 items-center justify-center rounded-full border border-[#E7E8E3] bg-white text-[#123F35] shadow-sm">
+                  <div className="service-icon-hover absolute -top-5 left-6 flex h-11 w-11 items-center justify-center rounded-full border border-[#E7E8E3] bg-white text-[#123F35] shadow-sm">
                     <ServiceIcon icon={service.icon} />
                   </div>
 
@@ -98,7 +103,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       href={buildWhatsAppUrl(service.whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#073F2D] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#123F35]"
+                      className="btn-whatsapp-hover inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#073F2D] px-4 py-2 text-sm font-semibold text-white hover:bg-[#123F35]"
                     >
                       <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>Agendar no WhatsApp</span>

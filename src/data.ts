@@ -2,8 +2,8 @@ export interface ServiceItem {
   id: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
   icon: 'stethoscope' | 'syringe' | 'cross' | 'tooth' | 'flask' | 'scissors';
   details: string;
   highlightNote: string;
@@ -226,8 +226,8 @@ export const CLINIC_DATA = {
         title: 'Consultas gerais',
         description:
           'Avaliação clínica minuciosa, check-ups preventivos e orientação nutricional.',
-        image: '/src/assets/images/service_checkups_1796134847434.jpg',
-        imageAlt: 'Veterinária examinando um cão Golden Retriever em consulta de rotina',
+        image: 'https://i.imgur.com/iZMj4BO.jpeg',
+        imageAlt: 'Veterinária examinando um cachorro durante consulta geral',
         icon: 'stethoscope',
         highlightNote: 'Atendimento com hora marcada ou encaixe prioritário',
         details:
@@ -240,8 +240,8 @@ export const CLINIC_DATA = {
         title: 'Vacinação',
         description:
           'Protocolos vacinais atualizados e seguros para cães e gatos de todas as idades.',
-        image: '/src/assets/images/service_vaccinations_1796134846773.jpg',
-        imageAlt: 'Gato calmo recebendo vacinação de rotina com veterinária',
+        image: 'https://i.imgur.com/MctSaGv.jpeg',
+        imageAlt: 'Pet recebendo vacinação de rotina com médica veterinária',
         icon: 'syringe',
         highlightNote: 'Vacinas importadas com controle rigoroso de temperatura',
         details:
@@ -254,8 +254,8 @@ export const CLINIC_DATA = {
         title: 'Cirurgias',
         description:
           'Centro cirúrgico equipado com anestesia inalatória e monitoração contínua.',
-        image: '/src/assets/images/service_surgery_1796134847922.jpg',
-        imageAlt: 'Equipe cirúrgica veterinária em procedimento monitorado',
+        image: 'https://i.imgur.com/Iod5KZP.jpeg',
+        imageAlt: 'Equipe veterinária realizando procedimento em centro cirúrgico',
         icon: 'cross',
         highlightNote: 'Pré-operatório completo e pós-cirúrgico assistido',
         details:
@@ -268,8 +268,8 @@ export const CLINIC_DATA = {
         title: 'Odontologia veterinária',
         description:
           'Limpeza periodontal, profilaxia e cuidados completos para a saúde bucal.',
-        image: '/src/assets/images/service_dental_1796134847917.jpg',
-        imageAlt: 'Cão Golden Retriever em avaliação odontológica veterinária',
+        image: 'https://i.imgur.com/OVsKKY7.jpeg',
+        imageAlt: 'Avaliação odontológica veterinária em cachorro',
         icon: 'tooth',
         highlightNote: 'Previne dor, mau hálito e infecções secundárias',
         details:
@@ -282,8 +282,8 @@ export const CLINIC_DATA = {
         title: 'Exames e laboratório',
         description:
           'Hemograma, bioquímico, ultrassom e raio-X digital no mesmo local.',
-        image: '/src/assets/images/service_diagnostics_1796134848587.jpg',
-        imageAlt: 'Veterinária analisando exames de um cão em laboratório interno',
+        image: 'https://i.imgur.com/kq4lQZ8.jpeg',
+        imageAlt: 'Análise de exames laboratoriais em clínica veterinária',
         icon: 'flask',
         highlightNote: 'Diagnóstico ágil para iniciar o tratamento sem espera',
         details:
@@ -296,8 +296,8 @@ export const CLINIC_DATA = {
         title: 'Banho e tosa',
         description:
           'Estética animal gentil com produtos hipoalergênicos e supervisão veterinária.',
-        image: '/src/assets/images/service_grooming_1796134848962.jpg',
-        imageAlt: 'Cãozinho peludo recebendo cuidados de banho e tosa',
+        image: 'https://i.imgur.com/z5GVlDP.jpeg',
+        imageAlt: 'Cachorro recebendo cuidados de banho e tosa',
         icon: 'scissors',
         highlightNote: 'Banho relaxante, corte de unhas e higiene auricular',
         details:
@@ -319,8 +319,8 @@ export const CLINIC_DATA = {
     ],
     ctaLabel: 'Chamar Plantão 24h no WhatsApp',
     secondaryPhoneLabel: `Ligar agora: ${PHONE_DISPLAY}`,
-    image: '/src/assets/images/service_emergency_24h_1796135561584.jpg',
-    imageAlt: 'Veterinária atendendo um cão em sala de pronto-atendimento',
+    image: 'https://i.imgur.com/RbELRMl.jpeg',
+    imageAlt: 'Médica veterinária em atendimento de emergência 24 horas',
     whatsappMessage:
       'URGENTE: Estou com um pet precisando de atendimento de emergência agora. Como devo proceder?',
   },
@@ -332,9 +332,8 @@ export const CLINIC_DATA = {
     description: `Na ${CLINIC_FULL_NAME}, unimos medicina baseada em evidências, equipamentos modernos e atendimento profundamente humano. Cada cão e gato é tratado pelo nome, com paciência, zero pressa e respeito absoluto ao vínculo entre vocês.`,
     ctaLabel: 'Conversar com a equipe no WhatsApp',
     whatsappMessage: `Olá! Gostaria de conhecer mais sobre a estrutura da ${CLINIC_FULL_NAME}.`,
-    image: '/src/assets/images/clinic_reception_dog_1796134849814.jpg',
-    imageAlt:
-      'Recepção moderna e acolhedora da clínica veterinária com iluminação natural e um Golden Retriever tranquilo',
+    image: '/assets/aistudio/image_5b31f88f.png',
+    imageAlt: 'Três cães simpáticos ao lado e dentro de uma caixa em fundo verde-água',
     pillars: [
       {
         title: 'Atendimento acolhedor e sem pressa',

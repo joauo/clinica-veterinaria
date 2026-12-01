@@ -68,6 +68,14 @@ export default function App() {
   useEffect(() => {
     const trackedIds = CLINIC_DATA.navLinks.map((item) => item.id);
     const handleScroll = () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 48;
+      if (nearBottom) {
+        setActiveNav('contato');
+        return;
+      }
+
       const marker = window.scrollY + 180;
       let current = 'inicio';
       for (const id of trackedIds) {
@@ -79,18 +87,24 @@ export default function App() {
       setActiveNav(current);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleNavClick = useCallback((id: string, href: string) => {
     setActiveNav(id);
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
+
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      element.scrollIntoView({ behavior, block: 'start' });
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior });
     }
   }, []);
 

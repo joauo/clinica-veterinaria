@@ -58,13 +58,15 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
     <ModalWrapper open={Boolean(service)} onClose={onClose} titleId="service-detail-title">
       {service && (
         <div>
-          <ClinicImage
-            src={service.image}
-            alt={service.imageAlt}
-            className="h-52 w-full rounded-xl border border-[#E7E8E3]"
-          />
+          {service.image && (
+            <ClinicImage
+              src={service.image}
+              alt={service.imageAlt ?? service.title}
+              className="mb-4 h-52 w-full rounded-xl border border-[#E7E8E3]"
+            />
+          )}
 
-          <p className="mt-4 text-xs font-bold tracking-[0.18em] uppercase text-[#B9684C]">
+          <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#B9684C]">
             {CLINIC_DATA.brand.fullName}
           </p>
           <h3

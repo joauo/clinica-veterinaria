@@ -34,91 +34,101 @@ export function LocationSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Informações de Endereço, Horário e 3 Botões */}
-          <Reveal className="flex flex-col justify-between lg:col-span-6">
+          <div className="flex flex-col justify-between lg:col-span-6">
             <div>
-              <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#B9684C]">
-                {CLINIC_DATA.location.eyebrow}
-              </p>
-              <h2
-                className="mt-2 font-serif-editorial text-2xl font-bold tracking-tight text-[#123F35] sm:text-3xl"
-                style={{ textWrap: 'balance' }}
-              >
-                {CLINIC_DATA.location.title}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#3D4742]">
-                {CLINIC_DATA.location.subtitle}
-              </p>
+              <Reveal delayMs={0}>
+                <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#B9684C]">
+                  {CLINIC_DATA.location.eyebrow}
+                </p>
+              </Reveal>
+              <Reveal delayMs={80}>
+                <h2
+                  className="mt-2 font-serif-editorial text-2xl font-bold tracking-tight text-[#123F35] sm:text-3xl"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {CLINIC_DATA.location.title}
+                </h2>
+              </Reveal>
+              <Reveal delayMs={160}>
+                <p className="mt-3 text-base leading-relaxed text-[#3D4742]">
+                  {CLINIC_DATA.location.subtitle}
+                </p>
+              </Reveal>
 
-              <div className="mt-6 space-y-5 rounded-2xl border border-[#E7E8E3] bg-[#F8F7F3] p-6">
-                <div className="flex items-start gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E7E8E3] bg-white text-[#073F2D]">
-                    <MapPin className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold tracking-wide uppercase text-[#B9684C]">
-                      Endereço
-                    </p>
-                    <p className="mt-1 text-base font-semibold text-[#17201D]">
-                      {CLINIC_DATA.location.address}
-                    </p>
+              <Reveal delayMs={240}>
+                <div className="mt-6 space-y-5 rounded-2xl border border-[#E7E8E3] bg-[#F8F7F3] p-6">
+                  <div className="flex items-start gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E7E8E3] bg-white text-[#073F2D]">
+                      <MapPin className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold tracking-wide uppercase text-[#B9684C]">
+                        Endereço
+                      </p>
+                      <p className="mt-1 text-base font-semibold text-[#17201D]">
+                        {CLINIC_DATA.location.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 border-t border-[#E7E8E3] pt-5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E7E8E3] bg-white text-[#073F2D]">
+                      <Clock className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold tracking-wide uppercase text-[#B9684C]">
+                        Horário de funcionamento
+                      </p>
+                      <p className="mt-1 text-sm font-medium text-[#17201D] sm:text-base">
+                        {CLINIC_DATA.brand.hoursClinic}
+                      </p>
+                      <p className="mt-0.5 text-sm font-semibold text-[#073F2D] sm:text-base">
+                        {CLINIC_DATA.brand.hoursEmergency}
+                      </p>
+                    </div>
                   </div>
                 </div>
-
-                <div className="flex items-start gap-3.5 border-t border-[#E7E8E3] pt-5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E7E8E3] bg-white text-[#073F2D]">
-                    <Clock className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold tracking-wide uppercase text-[#B9684C]">
-                      Horário de funcionamento
-                    </p>
-                    <p className="mt-1 text-sm font-medium text-[#17201D] sm:text-base">
-                      {CLINIC_DATA.brand.hoursClinic}
-                    </p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#073F2D] sm:text-base">
-                      {CLINIC_DATA.brand.hoursEmergency}
-                    </p>
-                  </div>
-                </div>
-              </div>
+              </Reveal>
             </div>
 
             {/* 3 botões: na mesma linha no desktop e empilhados 100% no mobile */}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-nowrap">
-              <a
-                href={directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#073F2D] px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#123F35] sm:w-auto lg:flex-1"
-              >
-                <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Como chegar</span>
-              </a>
+            <Reveal delayMs={320}>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-nowrap">
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp-hover inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#073F2D] px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap hover:bg-[#123F35] sm:w-auto lg:flex-1"
+                >
+                  <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Como chegar</span>
+                </a>
 
-              <a
-                href={openMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#D4D8D1] bg-white px-4 py-2.5 text-sm font-semibold text-[#17201D] whitespace-nowrap transition-colors hover:border-[#073F2D]/40 hover:text-[#073F2D] sm:w-auto lg:flex-1"
-              >
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Abrir no Google Maps</span>
-              </a>
+                <a
+                  href={openMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp-hover inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#D4D8D1] bg-white px-4 py-2.5 text-sm font-semibold text-[#17201D] whitespace-nowrap hover:border-[#073F2D]/40 hover:text-[#073F2D] sm:w-auto lg:flex-1"
+                >
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Abrir no Google Maps</span>
+                </a>
 
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#B9684C]/35 bg-[#B9684C]/10 px-4 py-2.5 text-sm font-semibold text-[#B9684C] whitespace-nowrap transition-colors hover:bg-[#B9684C] hover:text-white sm:w-auto lg:flex-1"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Falar no WhatsApp</span>
-              </a>
-            </div>
-          </Reveal>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp-hover inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#B9684C]/35 bg-[#B9684C]/10 px-4 py-2.5 text-sm font-semibold text-[#B9684C] whitespace-nowrap hover:bg-[#B9684C] hover:text-white sm:w-auto lg:flex-1"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Falar no WhatsApp</span>
+                </a>
+              </div>
+            </Reveal>
+          </div>
 
           {/* Mapa real do Google Maps à direita no desktop e abaixo no mobile */}
-          <Reveal delayMs={70} className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <div className="relative h-[280px] w-full overflow-hidden rounded-2xl border border-[#E7E8E3] bg-white shadow-sm lg:h-[380px]">
               <iframe
                 title="Localização da clínica"
@@ -144,7 +154,7 @@ export function LocationSection() {
                     href={openMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#073F2D] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#123F35]"
+                    className="btn-whatsapp-hover inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#073F2D] px-5 py-2 text-sm font-semibold text-white hover:bg-[#123F35]"
                   >
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     <span>Abrir no Google Maps</span>
@@ -152,7 +162,7 @@ export function LocationSection() {
                 </div>
               )}
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

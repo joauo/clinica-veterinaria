@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ImageIcon } from 'lucide-react';
 
 interface ClinicImageProps {
@@ -18,8 +18,12 @@ export function ClinicImage({
   fallbackLabel = 'Sua imagem aqui',
   lazy = true,
 }: ClinicImageProps) {
-  const [hasError, setHasError] = useState(false);
   const trimmedSrc = src?.trim() ?? '';
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [trimmedSrc]);
 
   if (!trimmedSrc || hasError) {
     return (
@@ -45,7 +49,7 @@ export function ClinicImage({
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setHasError(true)}
-        className={`h-full w-full object-cover brightness-[0.98] contrast-[1.02] ${imgClassName}`}
+        className={`h-full w-full object-cover object-center brightness-[0.98] contrast-[1.02] ${imgClassName}`}
       />
     </div>
   );
