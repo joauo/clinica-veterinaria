@@ -1,15 +1,14 @@
-import { motion, useReducedMotion } from 'motion/react';
 import {
-  ArrowRight,
-  BedDouble,
   Cross,
   FlaskConical,
+  MessageCircle,
   Scissors,
-  Siren,
   Stethoscope,
   Syringe,
 } from 'lucide-react';
-import { PAWWELL_CLINIC, type ServiceItem } from '../data/pawwellData';
+import { CLINIC_DATA, buildWhatsAppUrl, type ServiceItem } from '../data';
+import { ClinicImage } from './ClinicImage';
+import { Reveal } from './Reveal';
 
 interface ServicesSectionProps {
   onSelectService: (service: ServiceItem) => void;
@@ -46,86 +45,76 @@ function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
       return <FlaskConical className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />;
     case 'scissors':
       return <Scissors className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />;
-    case 'bed':
-      return <BedDouble className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />;
-    case 'siren':
-      return <Siren className="h-5 w-5 text-[#B9684C]" strokeWidth={1.8} aria-hidden="true" />;
   }
 }
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
-  const prefersReduced = useReducedMotion();
-
   return (
-    <section id="servicos" className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id="servicos" className="bg-white py-12 sm:py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Cabeçalho da seção */}
         <div className="max-w-2xl">
-          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B9684C]">
-            {PAWWELL_CLINIC.services.eyebrow}
+          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#B9684C]">
+            {CLINIC_DATA.services.eyebrow}
           </p>
           <h2
-            className="mt-2 font-serif-editorial text-2xl font-bold tracking-tight text-[#123F35] sm:text-3xl lg:text-[2.25rem]"
+            className="mt-2 font-serif-editorial text-2xl font-bold tracking-tight text-[#123F35] sm:text-3xl lg:text-[2.2rem]"
             style={{ textWrap: 'balance' }}
           >
-            {PAWWELL_CLINIC.services.title}
+            {CLINIC_DATA.services.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#6F7772] sm:text-base">
-            {PAWWELL_CLINIC.services.subtitle}
+          <p className="mt-3 text-base leading-relaxed text-[#3D4742]">
+            {CLINIC_DATA.services.subtitle}
           </p>
         </div>
 
-        {/* Grade com os 8 serviços solicitados */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PAWWELL_CLINIC.services.items.map((service, idx) => (
-            <motion.article
-              key={service.id}
-              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.45,
-                delay: prefersReduced ? 0 : idx * 0.05,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#E7E8E3] bg-white shadow-[0_6px_22px_-12px_rgba(23,32,29,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-[#073F2D]/30 hover:shadow-[0_16px_30px_-14px_rgba(7,63,45,0.18)]"
-            >
-              <div className="relative h-44 w-full overflow-hidden bg-[#F8F7F3]">
-                <img
+        {/* Grade equilibrada: 6 cards (3 colunas × 2 linhas no desktop, 2 no tablet, 1 no mobile) */}
+        <div className="mt-9 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {CLINIC_DATA.services.items.map((service, idx) => (
+            <Reveal key={service.id} delayMs={idx * 45} className="h-full">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E7E8E3] bg-white shadow-[0_6px_22px_-12px_rgba(23,32,29,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-[#073F2D]/30 hover:shadow-[0_16px_30px_-14px_rgba(7,63,45,0.18)]">
+                <ClinicImage
                   src={service.image}
                   alt={service.imageAlt}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="aspect-[16/10] w-full"
+                  imgClassName="transition-transform duration-300 group-hover:scale-105"
                 />
-              </div>
 
-              <div className="relative flex flex-1 flex-col justify-between px-5 pt-7 pb-5">
-                <div className="absolute -top-5 left-5 flex h-10 w-10 items-center justify-center rounded-full border border-[#E7E8E3] bg-white text-[#123F35] shadow-sm">
-                  <ServiceIcon icon={service.icon} />
+                <div className="relative flex flex-1 flex-col justify-between px-6 pt-8 pb-6">
+                  <div className="absolute -top-5 left-6 flex h-11 w-11 items-center justify-center rounded-full border border-[#E7E8E3] bg-white text-[#123F35] shadow-sm">
+                    <ServiceIcon icon={service.icon} />
+                  </div>
+
+                  <div>
+                    <h3 className="font-sans-ui text-lg leading-snug font-bold text-[#17201D]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-base leading-relaxed text-[#3D4742]">
+                      {service.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E7E8E3]/80 pt-4">
+                    <a
+                      href={buildWhatsAppUrl(service.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#073F2D] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#123F35]"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>Agendar no WhatsApp</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectService(service)}
+                      className="inline-flex min-h-[40px] items-center text-sm font-semibold text-[#55615B] underline-offset-4 transition-colors hover:text-[#B9684C] hover:underline"
+                    >
+                      Detalhes
+                    </button>
+                  </div>
                 </div>
-
-                <div>
-                  <h3 className="text-base leading-snug font-bold text-[#17201D]">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#6F7772]">
-                    {service.description}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onSelectService(service)}
-                  className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#073F2D] transition-colors hover:text-[#B9684C]"
-                >
-                  <span>Saiba mais e agende</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-            </motion.article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

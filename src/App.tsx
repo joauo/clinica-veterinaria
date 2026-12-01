@@ -4,8 +4,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'motion/react';
-import { PAWWELL_CLINIC, type ServiceItem } from './data/pawwellData';
+import { CLINIC_DATA, type ServiceItem } from './data';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { BenefitsBar } from './components/BenefitsBar';
@@ -26,8 +25,48 @@ export default function App() {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [legalMode, setLegalMode] = useState<'privacy' | 'terms' | null>(null);
 
+  // Sincroniza SEO local (Title, Meta Description, Open Graph e Schema.org VeterinaryCare) a partir de src/data.ts
   useEffect(() => {
-    const trackedIds = PAWWELL_CLINIC.navLinks.map((item) => item.id);
+    document.title = CLINIC_DATA.seo.title;
+
+    const updateMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.content = content;
+    };
+
+    updateMeta('meta[name="description"]', CLINIC_DATA.seo.description);
+    updateMeta('meta[property="og:title"]', CLINIC_DATA.seo.title);
+    updateMeta('meta[property="og:description"]', CLINIC_DATA.seo.description);
+
+    const schemaEl = document.getElementById('vet-clinic-schema');
+    if (schemaEl) {
+      schemaEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'VeterinaryCare',
+        name: CLINIC_DATA.brand.fullName,
+        description: CLINIC_DATA.seo.description,
+        telephone: CLINIC_DATA.brand.phoneRaw,
+        email: CLINIC_DATA.brand.email,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: CLINIC_DATA.brand.addressLine1,
+          addressLocality: CLINIC_DATA.brand.city,
+          addressRegion: CLINIC_DATA.brand.state,
+          postalCode: CLINIC_DATA.brand.postalCode,
+          addressCountry: 'BR',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: CLINIC_DATA.brand.coordinates.lat,
+          longitude: CLINIC_DATA.brand.coordinates.lng,
+        },
+        openingHours: CLINIC_DATA.plantao24h ? 'Mo-Su 00:00-23:59' : 'Mo-Sa 08:00-20:00',
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    const trackedIds = CLINIC_DATA.navLinks.map((item) => item.id);
     const handleScroll = () => {
       const marker = window.scrollY + 180;
       let current = 'inicio';
@@ -56,67 +95,49 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F8F7F3] text-[#17201D]">
-        {/* 1. Header fixo */}
-        <Navbar activeNav={activeNav} onNavClick={handleNavClick} />
+    <div className="min-h-screen bg-[#F8F7F3] text-[#17201D]">
+      <Navbar activeNav={activeNav} onNavClick={handleNavClick} />
 
-        <main>
-          {/* 2. Hero forte e emocional */}
-          <HeroSection
-            onViewServices={() => handleNavClick('servicos', '#servicos')}
-          />
+      <main>
+        <HeroSection
+          onViewServices={() => handleNavClick('servicos', '#servicos')}
+        />
 
-          {/* 3. Barra de diferenciais com 4 itens */}
-          <BenefitsBar />
+        <BenefitsBar />
 
-          {/* 4. Seção de Serviços completa (8 cards) */}
-          <ServicesSection
-            onSelectService={(service) => setSelectedService(service)}
-          />
-
-          {/* 5. Seção de destaque forte para Atendimento 24 horas / Emergência */}
-          <EmergencySection />
-
-          {/* 6. Sobre a clínica / Por que nos escolher */}
-          <WhyChooseSection />
-
-          {/* 7. Nossa Equipe (3 profissionais) */}
-          <TeamSection />
-
-          {/* 8. Depoimentos de tutores */}
-          <TestimonialsSection />
-
-          {/* 9. Localização completa em Belém/PA + Google Maps iframe */}
-          <LocationSection />
-
-          {/* 10. FAQ */}
-          <FaqSection />
-
-          {/* 11. CTA final forte antes do rodapé */}
-          <AppointmentBanner />
-        </main>
-
-        {/* 12. Footer completo */}
-        <PawWellFooter
-          onNavClick={handleNavClick}
+        <ServicesSection
           onSelectService={(service) => setSelectedService(service)}
-          onOpenLegal={(type) => setLegalMode(type)}
         />
 
-        {/* Botão flutuante de WhatsApp */}
-        <FloatingWhatsApp />
+        <EmergencySection />
 
-        <ServiceDetailModal
-          service={selectedService}
-          onClose={() => setSelectedService(null)}
-        />
+        <WhyChooseSection />
 
-        <LegalModal
-          mode={legalMode}
-          onClose={() => setLegalMode(null)}
-        />
-      </div>
-    </MotionConfig>
+        <TeamSection />
+
+        <TestimonialsSection />
+
+        <LocationSection />
+
+        <FaqSection />
+
+        <AppointmentBanner />
+      </main>
+
+      <PawWellFooter
+        onNavClick={handleNavClick}
+        onSelectService={(service) => setSelectedService(service)}
+        onOpenLegal={(type) => setLegalMode(type)}
+      />
+
+      <FloatingWhatsApp />
+
+      <ServiceDetailModal
+        service={selectedService}
+        onClose={() => setSelectedService(null)}
+      />
+
+      <LegalModal mode={legalMode} onClose={() => setLegalMode(null)} />
+    </div>
   );
 }

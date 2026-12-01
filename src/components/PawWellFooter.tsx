@@ -1,5 +1,5 @@
-import { Clock, Mail, MapPin, MessageCircle, PawPrint, Phone } from 'lucide-react';
-import { PAWWELL_CLINIC, buildWhatsAppUrl, type ServiceItem } from '../data/pawwellData';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { CLINIC_DATA, buildTelUrl, buildWhatsAppUrl, type ServiceItem } from '../data';
 import { PawWellLogo } from './PawWellLogo';
 
 interface PawWellFooterProps {
@@ -13,7 +13,9 @@ export function PawWellFooter({
   onSelectService,
   onOpenLegal,
 }: PawWellFooterProps) {
-  const whatsappHref = buildWhatsAppUrl(PAWWELL_CLINIC.brand.whatsappDefaultMessage);
+  const whatsappHref = buildWhatsAppUrl(CLINIC_DATA.brand.whatsappDefaultMessage);
+  const phoneHref = buildTelUrl(CLINIC_DATA.brand.phoneRaw);
+  const currentYear = new Date().getFullYear();
 
   const socialItems = [
     {
@@ -48,14 +50,17 @@ export function PawWellFooter({
   ];
 
   return (
-    <footer id="contato" className="border-t border-[#E7E8E3] bg-[#F8F7F3] pt-14 pb-20 sm:pb-10">
+    <footer
+      id="contato"
+      className="border-t border-[#E7E8E3] bg-[#F8F7F3] pt-12 pb-20 sm:pb-10"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Coluna 1: Marca e WhatsApp direto */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <PawWellLogo />
-            <p className="mt-3 text-sm leading-relaxed text-[#4F5A55]">
-              {PAWWELL_CLINIC.brand.tagline}
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#3D4742] sm:text-[15px]">
+              {CLINIC_DATA.brand.tagline}
             </p>
 
             <div className="mt-5 flex items-center gap-2.5">
@@ -63,10 +68,10 @@ export function PawWellFooter({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp PawWell"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#073F2D] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#123F35]"
+                aria-label={`WhatsApp ${CLINIC_DATA.brand.name}`}
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#073F2D] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#123F35]"
               >
-                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
 
@@ -79,7 +84,7 @@ export function PawWellFooter({
                     onNavClick('contato', '#contato');
                   }}
                   aria-label={social.name}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E7E8E3] bg-white text-[#17201D] transition-colors hover:border-[#073F2D] hover:text-[#073F2D]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E7E8E3] bg-white text-[#17201D] transition-colors hover:border-[#073F2D] hover:text-[#073F2D]"
                 >
                   {social.icon}
                 </a>
@@ -89,9 +94,11 @@ export function PawWellFooter({
 
           {/* Coluna 2: Links Rápidos */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold text-[#17201D]">Navegação</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#6F7772]">
-              {PAWWELL_CLINIC.navLinks.map((link) => (
+            <h3 className="font-sans-ui text-sm font-bold text-[#17201D]">
+              Navegação
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#3D4742]">
+              {CLINIC_DATA.navLinks.map((link) => (
                 <li key={link.id}>
                   <a
                     href={link.href}
@@ -109,10 +116,12 @@ export function PawWellFooter({
           </div>
 
           {/* Coluna 3: Serviços */}
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold text-[#17201D]">Serviços</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#6F7772]">
-              {PAWWELL_CLINIC.services.items.slice(0, 6).map((service) => (
+          <div className="lg:col-span-3">
+            <h3 className="font-sans-ui text-sm font-bold text-[#17201D]">
+              Serviços
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#3D4742]">
+              {CLINIC_DATA.services.items.map((service) => (
                 <li key={service.id}>
                   <button
                     type="button"
@@ -126,62 +135,56 @@ export function PawWellFooter({
             </ul>
           </div>
 
-          {/* Coluna 4: Contato e Endereço em Belém */}
+          {/* Coluna 4: Contato e Endereço */}
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold text-[#17201D]">Contato e Plantão</h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#6F7772]">
+            <h3 className="font-sans-ui text-sm font-bold text-[#17201D]">
+              {CLINIC_DATA.plantao24h ? 'Contato e Plantão' : 'Contato e Endereço'}
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm text-[#3D4742]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#123F35]" aria-hidden="true" />
                 <span>
-                  {PAWWELL_CLINIC.brand.addressLine1}
+                  {CLINIC_DATA.brand.addressLine1}
                   <br />
-                  {PAWWELL_CLINIC.brand.addressLine2}
+                  {CLINIC_DATA.brand.addressLine2}
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#123F35]" aria-hidden="true" />
                 <a
-                  href={PAWWELL_CLINIC.brand.phoneHref}
-                  className="font-medium text-[#17201D] transition-colors hover:text-[#073F2D]"
+                  href={phoneHref}
+                  className="font-semibold text-[#17201D] transition-colors hover:text-[#073F2D]"
                 >
-                  {PAWWELL_CLINIC.brand.phoneDisplay}
+                  {CLINIC_DATA.brand.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#123F35]" aria-hidden="true" />
                 <a
-                  href={PAWWELL_CLINIC.brand.emailHref}
+                  href={CLINIC_DATA.brand.emailHref}
                   className="transition-colors hover:text-[#073F2D]"
                 >
-                  {PAWWELL_CLINIC.brand.email}
+                  {CLINIC_DATA.brand.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#123F35]" aria-hidden="true" />
                 <span>
-                  {PAWWELL_CLINIC.brand.hoursClinic}
+                  {CLINIC_DATA.brand.hoursClinic}
                   <br />
-                  <strong className="text-[#073F2D]">{PAWWELL_CLINIC.brand.hoursEmergency}</strong>
+                  <strong className="text-[#073F2D]">
+                    {CLINIC_DATA.brand.hoursEmergency}
+                  </strong>
                 </span>
               </li>
             </ul>
           </div>
-
-          {/* Detalhe decorativo à direita */}
-          <div className="hidden items-center justify-end gap-3 lg:col-span-2 lg:flex">
-            <PawPrint className="h-9 w-9 text-[#C5CBC3]" aria-hidden="true" />
-            <p className="font-script-hand text-2xl leading-[0.95] font-semibold text-[#17201D] -rotate-6">
-              Amor que
-              <br />
-              se cuida
-              <br />
-              todo dia ♡
-            </p>
-          </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#E7E8E3] pt-6 text-xs text-[#6F7772] sm:flex-row sm:items-center">
-          <p>{PAWWELL_CLINIC.brand.copyright}</p>
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#E7E8E3] pt-6 text-sm text-[#55615B] sm:flex-row sm:items-center">
+          <p>
+            © {currentYear} {CLINIC_DATA.brand.fullName}. Todos os direitos reservados.
+          </p>
           <div className="flex items-center gap-5">
             <button
               type="button"

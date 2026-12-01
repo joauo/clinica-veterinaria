@@ -1,17 +1,18 @@
 import { MessageCircle } from 'lucide-react';
-import { PAWWELL_CLINIC, buildWhatsAppUrl } from '../data/pawwellData';
+import { CLINIC_DATA, buildWhatsAppUrl } from '../data';
+import { ClinicImage } from './ClinicImage';
 
 export function AppointmentBanner() {
-  const whatsappHref = buildWhatsAppUrl(PAWWELL_CLINIC.brand.whatsappDefaultMessage);
+  const whatsappHref = buildWhatsAppUrl(CLINIC_DATA.brand.whatsappDefaultMessage);
 
   return (
     <section className="relative overflow-hidden bg-[#073F2D] text-white">
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[58%]">
-        <img
-          src={PAWWELL_CLINIC.ctaBanner.image}
-          alt={PAWWELL_CLINIC.ctaBanner.imageAlt}
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover object-center opacity-45 sm:opacity-75 lg:opacity-95"
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[56%]">
+        <ClinicImage
+          src={CLINIC_DATA.ctaBanner.image}
+          alt={CLINIC_DATA.ctaBanner.imageAlt}
+          className="h-full w-full bg-[#073F2D]"
+          imgClassName="opacity-45 sm:opacity-75 lg:opacity-95"
         />
         <div
           aria-hidden="true"
@@ -19,42 +20,33 @@ export function AppointmentBanner() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:py-16">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 sm:py-14 lg:flex-row lg:items-center lg:px-8 lg:py-16">
         <div className="max-w-lg">
-          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#E9AE28]">
-            {PAWWELL_CLINIC.ctaBanner.eyebrow}
+          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#E9AE28]">
+            {CLINIC_DATA.ctaBanner.eyebrow}
           </p>
           <h2
             className="mt-2 font-serif-editorial text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[2.2rem]"
             style={{ textWrap: 'balance' }}
           >
-            {PAWWELL_CLINIC.ctaBanner.title}
+            {CLINIC_DATA.ctaBanner.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-            {PAWWELL_CLINIC.ctaBanner.description}
+          <p className="mt-3 text-base leading-relaxed text-white/90">
+            {CLINIC_DATA.ctaBanner.description}
           </p>
         </div>
 
-        <div className="flex items-center gap-8 lg:pr-44">
+        <div className="shrink-0">
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[50px] items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#073F2D] whitespace-nowrap shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#F8F7F3] sm:text-base"
+            className="inline-flex min-h-[50px] items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[15px] font-bold text-[#073F2D] whitespace-nowrap shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#F8F7F3]"
           >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            <span>{PAWWELL_CLINIC.ctaBanner.buttonLabel}</span>
+            <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>{CLINIC_DATA.ctaBanner.buttonLabel}</span>
           </a>
         </div>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-6 bottom-6 z-10 hidden text-center xl:block"
-      >
-        <p className="font-script-hand whitespace-pre-line text-2xl leading-[0.95] font-semibold text-white/95 drop-shadow -rotate-6">
-          {PAWWELL_CLINIC.ctaBanner.scriptCallout} ♡
-        </p>
       </div>
     </section>
   );

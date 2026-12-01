@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { CheckCircle2, MessageCircle, X } from 'lucide-react';
-import { buildWhatsAppUrl, PAWWELL_CLINIC, type ServiceItem } from '../data/pawwellData';
+import { CLINIC_DATA, buildTelUrl, buildWhatsAppUrl, type ServiceItem } from '../data';
+import { ClinicImage } from './ClinicImage';
 
 interface ModalWrapperProps {
   open: boolean;
@@ -37,7 +38,7 @@ function ModalWrapper({ open, onClose, titleId, children }: ModalWrapperProps) {
           type="button"
           onClick={onClose}
           aria-label="Fechar janela"
-          className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E7E8E3] bg-white text-[#6F7772] transition-colors hover:border-[#073F2D] hover:text-[#073F2D]"
+          className="absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E7E8E3] bg-white text-[#55615B] transition-colors hover:border-[#073F2D] hover:text-[#073F2D]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -57,17 +58,14 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
     <ModalWrapper open={Boolean(service)} onClose={onClose} titleId="service-detail-title">
       {service && (
         <div>
-          <div className="overflow-hidden rounded-xl border border-[#E7E8E3]">
-            <img
-              src={service.image}
-              alt={service.imageAlt}
-              referrerPolicy="no-referrer"
-              className="h-52 w-full object-cover"
-            />
-          </div>
+          <ClinicImage
+            src={service.image}
+            alt={service.imageAlt}
+            className="h-52 w-full rounded-xl border border-[#E7E8E3]"
+          />
 
-          <p className="mt-4 text-[11px] font-bold tracking-[0.18em] uppercase text-[#B9684C]">
-            PAWWELL CLÍNICA VETERINÁRIA
+          <p className="mt-4 text-xs font-bold tracking-[0.18em] uppercase text-[#B9684C]">
+            {CLINIC_DATA.brand.fullName}
           </p>
           <h3
             id="service-detail-title"
@@ -76,11 +74,11 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
             {service.title}
           </h3>
 
-          <p className="mt-2.5 text-sm leading-relaxed text-[#4F5A55]">
+          <p className="mt-2.5 text-base leading-relaxed text-[#3D4742]">
             {service.details}
           </p>
 
-          <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#F8F7F3] p-4 text-xs font-medium text-[#17201D]">
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#F8F7F3] p-4 text-sm font-medium text-[#17201D]">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#073F2D]" aria-hidden="true" />
             <span>{service.highlightNote}</span>
           </div>
@@ -89,7 +87,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex min-h-[42px] items-center rounded-full border border-[#E7E8E3] px-4 py-2 text-xs font-semibold text-[#6F7772] hover:text-[#17201D]"
+              className="inline-flex min-h-[42px] items-center rounded-full border border-[#E7E8E3] px-4 py-2 text-sm font-semibold text-[#55615B] hover:text-[#17201D]"
             >
               Fechar
             </button>
@@ -125,8 +123,8 @@ export function LegalModal({ mode, onClose }: LegalModalProps) {
           >
             Política de Privacidade
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-[#4F5A55]">
-            A PawWell Clínica Veterinária respeita a privacidade de seus clientes e tutores. As informações enviadas voluntariamente pelo WhatsApp são utilizadas exclusivamente para agendamento, atendimento clínico e acompanhamento dos pets.
+          <p className="mt-3 text-base leading-relaxed text-[#3D4742]">
+            A {CLINIC_DATA.brand.fullName} respeita a privacidade de seus clientes e tutores. As informações enviadas voluntariamente pelo WhatsApp são utilizadas exclusivamente para agendamento, atendimento clínico e acompanhamento dos pets.
           </p>
         </div>
       )}
@@ -139,8 +137,15 @@ export function LegalModal({ mode, onClose }: LegalModalProps) {
           >
             Termos de Uso
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-[#4F5A55]">
-            Este site tem caráter informativo e demonstrativo. Orientações clínicas definitivas e diagnósticos são realizados presencialmente pela equipe veterinária. Para emergências em Belém, entre em contato imediato pelo telefone {PAWWELL_CLINIC.brand.phoneDisplay}.
+          <p className="mt-3 text-base leading-relaxed text-[#3D4742]">
+            Este site tem caráter informativo. Orientações clínicas definitivas e diagnósticos são realizados presencialmente pela equipe veterinária. Para atendimento em {CLINIC_DATA.brand.city}, ligue para{' '}
+            <a
+              href={buildTelUrl(CLINIC_DATA.brand.phoneRaw)}
+              className="font-semibold text-[#073F2D] underline"
+            >
+              {CLINIC_DATA.brand.phoneDisplay}
+            </a>
+            .
           </p>
         </div>
       )}

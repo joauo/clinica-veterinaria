@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, MessageCircle, X } from 'lucide-react';
-import { PAWWELL_CLINIC, buildWhatsAppUrl } from '../data/pawwellData';
+import { CLINIC_DATA, buildWhatsAppUrl } from '../data';
 import { PawWellLogo } from './PawWellLogo';
 
 interface NavbarProps {
@@ -19,12 +19,11 @@ export function Navbar({ activeNav, onNavClick }: NavbarProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const whatsappHref = buildWhatsAppUrl(PAWWELL_CLINIC.brand.whatsappDefaultMessage);
+  const whatsappHref = buildWhatsAppUrl(CLINIC_DATA.brand.whatsappDefaultMessage);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E8E3] bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Esquerda: Marca */}
         <a
           href="#inicio"
           onClick={(e) => {
@@ -36,9 +35,11 @@ export function Navbar({ activeNav, onNavClick }: NavbarProps) {
           <PawWellLogo />
         </a>
 
-        {/* Centro: Menu em uma linha */}
-        <nav aria-label="Navegação principal" className="hidden items-center gap-5 lg:flex xl:gap-6">
-          {PAWWELL_CLINIC.navLinks.map((link) => {
+        <nav
+          aria-label="Navegação principal"
+          className="hidden items-center gap-5 lg:flex xl:gap-6"
+        >
+          {CLINIC_DATA.navLinks.map((link) => {
             const isActive = activeNav === link.id;
             return (
               <a
@@ -50,7 +51,7 @@ export function Navbar({ activeNav, onNavClick }: NavbarProps) {
                 }}
                 className={`relative py-2 text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                   isActive
-                    ? 'text-[#B9684C] font-semibold'
+                    ? 'font-semibold text-[#B9684C]'
                     : 'text-[#17201D] hover:text-[#B9684C]'
                 }`}
               >
@@ -63,13 +64,12 @@ export function Navbar({ activeNav, onNavClick }: NavbarProps) {
           })}
         </nav>
 
-        {/* Direita: Botão destacado WhatsApp + Hambúrguer */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex shrink-0 items-center gap-3">
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-[#073F2D] px-5 py-2.5 text-[13px] font-semibold text-white whitespace-nowrap shrink-0 shadow-xs transition-all hover:bg-[#123F35] sm:inline-flex"
+            className="hidden shrink-0 items-center gap-2 rounded-full bg-[#073F2D] px-5 py-2.5 text-[13px] font-semibold text-white whitespace-nowrap shadow-xs transition-all hover:bg-[#123F35] sm:inline-flex"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Agendar no WhatsApp</span>
@@ -87,11 +87,10 @@ export function Navbar({ activeNav, onNavClick }: NavbarProps) {
         </div>
       </div>
 
-      {/* Menu Mobile */}
       {mobileOpen && (
         <div className="border-t border-[#E7E8E3] bg-white px-5 py-5 lg:hidden">
           <nav className="flex flex-col space-y-1.5">
-            {PAWWELL_CLINIC.navLinks.map((link) => {
+            {CLINIC_DATA.navLinks.map((link) => {
               const isActive = activeNav === link.id;
               return (
                 <a
@@ -102,9 +101,9 @@ export function Navbar({ activeNav, onNavClick }: NavbarProps) {
                     setMobileOpen(false);
                     onNavClick(link.id, link.href);
                   }}
-                  className={`rounded-lg px-3 py-2.5 text-[15px] font-medium transition-colors ${
+                  className={`rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#F8F7F3] text-[#B9684C] font-semibold'
+                      ? 'bg-[#F8F7F3] font-semibold text-[#B9684C]'
                       : 'text-[#17201D] hover:bg-[#F8F7F3]'
                   }`}
                 >

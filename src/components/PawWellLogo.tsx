@@ -1,10 +1,12 @@
+import { CLINIC_DATA } from '../data';
+
 interface PawWellLogoProps {
   className?: string;
 }
 
 export function PawWellLogo({ className = '' }: PawWellLogoProps) {
   return (
-    <div className={`inline-flex items-center gap-2.5 shrink-0 ${className}`}>
+    <div className={`inline-flex shrink-0 items-center gap-2.5 ${className}`}>
       <svg
         viewBox="0 0 64 42"
         fill="none"
@@ -12,7 +14,6 @@ export function PawWellLogo({ className = '' }: PawWellLogoProps) {
         className="h-9 w-12 shrink-0 text-[#123F35]"
         aria-hidden="true"
       >
-        {/* Cão à esquerda */}
         <path
           d="M11 35C7.2 35 4.5 32.1 4.5 28.2C4.5 25.4 5.9 23.1 7.6 21.6C7.1 18.9 7.8 14.2 10.8 11.7C13.2 9.7 16.5 9.8 18.8 11.5C20.5 10.6 23.2 10.5 25.3 11.6C27.2 12.6 28.9 14.8 29.8 17.6"
           stroke="currentColor"
@@ -45,7 +46,6 @@ export function PawWellLogo({ className = '' }: PawWellLogoProps) {
           strokeLinecap="round"
         />
 
-        {/* Gato à direita */}
         <path
           d="M31.5 34.5C29.4 32.5 28.4 29.4 29.2 25.8C29.7 23.5 30.8 21.8 32.2 20.6L32.8 12.6L38.4 16.9C40.7 16.2 43.5 16.2 45.8 16.9L51.4 12.6L52 20.6C54.2 22.6 55.5 25.6 55 29.1C54.5 32.4 51.8 35 48.2 35H34.5"
           stroke="currentColor"
@@ -65,11 +65,11 @@ export function PawWellLogo({ className = '' }: PawWellLogoProps) {
       </svg>
 
       <div className="flex flex-col leading-none">
-        <span className="text-[20px] font-bold tracking-tight text-[#123F35]">
-          PawWell
+        <span className="font-serif-editorial text-[20px] font-bold tracking-tight text-[#123F35]">
+          {CLINIC_DATA.brand.name}
         </span>
-        <span className="mt-1 text-[9px] font-semibold tracking-[0.16em] uppercase text-[#6F7772]">
-          CLÍNICA VETERINÁRIA
+        <span className="mt-1 text-[9px] font-semibold tracking-[0.16em] uppercase text-[#55615B]">
+          {CLINIC_DATA.brand.subtitle}
         </span>
       </div>
     </div>
